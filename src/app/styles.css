@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit Variable', Arial, sans-serif;
+  --color-panel: #edf3fd;
+  --color-accent: #5031ce;
+  --color-divider: #d3dae5;
+}
+
+@layer base {
+  body { @apply bg-white font-sans text-neutral-900; }
+  button:enabled { @apply cursor-pointer; }
+  button:disabled { @apply cursor-default opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-700; }
+}
+
+@layer components {
+  .eyebrow { @apply text-xs leading-4 font-light tracking-widest uppercase; }
+  .outline-button { @apply rounded-md border border-accent px-6 py-1.5 text-lg font-medium text-accent hover:bg-white; }
+  .seal {
+    @apply grid size-[74px] shrink-0 -rotate-12 content-center rounded-full bg-accent text-center text-[10px] leading-[10px] text-white;
+    outline: 1px dashed white;
+    outline-offset: -5px;
+  }
+  .seal strong { @apply text-sm leading-4; }
+}

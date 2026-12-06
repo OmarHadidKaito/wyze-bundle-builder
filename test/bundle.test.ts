@@ -1,16 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { configuration, selection, totals } from '../src/bundle.js';
+import { configuration, selection, totals } from '../src/features/bundle-builder/model/bundle';
 
 test('switching a color keeps each variant in its own review line', () => {
   const bundle = configuration();
   bundle.quantities['cam/white'] = 2;
   bundle.quantities['cam/black'] = 1;
   bundle.active.cam = 'grey';
-  const cameras = selection(bundle.quantities).filter(line => line.product.id === 'cam');
-  assert.deepEqual(cameras.map(line => [line.variant.id, line.quantity]), [['white', 2], ['black', 1]]);
+  const cameras = selection(bundle.quantities).filter((line) => line.product.id === 'cam');
+  assert.deepEqual(
+    cameras.map((line) => [line.variant.id, line.quantity]),
+    [
+      ['white', 2],
+      ['black', 1],
+    ],
+  );
   assert.equal(bundle.quantities['cam/grey'], 0);
-  assert.deepEqual(totals(cameras), { price: 3 * 2799, original: 3 * 3598 });
+  assert.deepEqual(totals(cameras), { price: 3 * 2798, original: 3 * 3598 });
 });
 
 test('restoring an explicitly saved empty configuration preserves zero quantities', () => {

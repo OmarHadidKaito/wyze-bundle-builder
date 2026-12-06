@@ -34,7 +34,7 @@
       "name": "Wyze Cam v4",
       "description": "The clearest Wyze Cam ever made.",
       "details": "A compact plug-in camera for indoor or outdoor use.",
-      "price": 2799,
+      "price": 2798,
       "original": 3598,
       "image": "/products/cam.png",
       "variants": [
@@ -64,7 +64,7 @@
       "name": "Wyze Cam Pan v3",
       "description": "360° pan and 180° tilt security camera.",
       "details": "Check an entire room with pan and tilt controls.",
-      "price": 3499,
+      "price": 3498,
       "original": 3998,
       "image": "/products/indoor.png",
       "variants": [
@@ -80,7 +80,11 @@
           "image": "/products/indoor-black.png",
           "initial": 0
         }
-      ]
+      ],
+      "pair": {
+        "price": 4798,
+        "original": 5798
+      }
     },
     {
       "id": "floodlight",
@@ -88,8 +92,8 @@
       "name": "Wyze Cam Floodlight v2",
       "description": "2K floodlight camera and a 160° wide-angle view for your garage.",
       "details": "Integrated floodlights illuminate the area when movement is detected.",
-      "price": 7999,
-      "original": 9999,
+      "price": 6998,
+      "original": 8998,
       "image": "/products/floodlight.png",
       "variants": [
         {
@@ -112,8 +116,8 @@
       "name": "Wyze Duo Cam Doorbell",
       "description": "Two cameras. Two views. Double the porch protection.",
       "details": "View visitors and packages with cameras facing the entrance and doorstep.",
-      "price": 8999,
-      "original": 8999,
+      "price": 6998,
+      "original": 6998,
       "image": "/products/doorbell.png",
       "initial": 0
     },
@@ -121,10 +125,10 @@
       "id": "outdoor",
       "category": "cameras",
       "name": "Wyze Battery Cam Pro",
-      "description": "Protect anywhere. See everything in 2.5K QHD.",
+      "description": "Protect anywhere. See everything in 2.5K HDR. No power outlet or electrician needed.",
       "details": "A wire-free outdoor camera with a removable, rechargeable battery.",
-      "price": 8999,
-      "original": 8999,
+      "price": 8998,
+      "original": 8998,
       "image": "/products/outdoor.png",
       "variants": [
         {
@@ -147,8 +151,8 @@
       "name": "Wyze Sense Motion Sensor",
       "description": "Detect movement in hallways and shared spaces.",
       "details": "Place the sensor in a central location to monitor motion.",
-      "price": 999,
-      "original": 999,
+      "price": 2999,
+      "original": 2999,
       "image": "/products/motion.png",
       "initial": 2
     },
@@ -159,7 +163,7 @@
       "description": "Connect your sensors to one central hub.",
       "details": "The hub connects compatible sensors to the system.",
       "price": 0,
-      "original": 2999,
+      "original": 2992,
       "image": "/products/hub.png",
       "initial": 1
     },
@@ -169,8 +173,8 @@
       "name": "Wyze MicroSD Card (256GB)",
       "description": "Keep a local recording on your camera.",
       "details": "Add local video storage to a compatible Wyze camera.",
-      "price": 1999,
-      "original": 1999,
+      "price": 2098,
+      "original": 2098,
       "image": "/products/card.png",
       "initial": 2
     },
@@ -181,10 +185,13 @@
       "description": "One month of protection for your cameras.",
       "details": "The bundle total includes the first month of the selected plan.",
       "price": 999,
-      "original": 1499,
+      "original": 1299,
       "image": null,
       "initial": 1
     }
-  ]
+  ],
+  "financingExample": {
+    "monthlyPayment": 1919,
+    "bundlePrice": 18789
+  }
 }
-
