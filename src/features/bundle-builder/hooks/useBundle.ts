@@ -1,19 +1,10 @@
 import { useState } from 'react';
-import { configuration, selection } from './bundle';
-import type { Bundle } from './bundle';
-
-const storageKey = 'wyze.bundle.v1';
-
-function restore(): Bundle {
-  try {
-    return configuration(JSON.parse(localStorage.getItem(storageKey) ?? 'null'));
-  } catch {
-    return configuration();
-  }
-}
+import { selection } from '../utils/configuration';
+import { restoreBundle, saveBundle } from '../api/bundleStorage';
+import type { Bundle } from '../types';
 
 export function useBundle() {
-  const [bundle, setBundle] = useState(restore);
+  const [bundle, setBundle] = useState(restoreBundle);
   const [notice, setNotice] = useState('');
 
   function update(transform: (prev: Bundle) => Bundle) {
@@ -38,7 +29,7 @@ export function useBundle() {
 
   function save() {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(bundle));
+      saveBundle(bundle);
       setNotice('System saved on this device.');
     } catch {
       setNotice('Saving failed. Allow browser storage and try again.');

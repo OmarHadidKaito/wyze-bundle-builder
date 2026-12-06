@@ -24,9 +24,10 @@ npm run preview
 The project follows a feature-first structure. The application entry point composes the bundle builder. Its feature owns the catalog, state transitions, pricing rules, persistence, and product-specific views.
 
 - `src/app/` contains the entry point, Tailwind theme, and base styles.
-- `src/features/bundle-builder/model/` contains the JSON catalog, types, pure pricing and selection functions, and React state hook.
-- `src/features/bundle-builder/ui/` contains the accordion, product card, review panel, and review lines.
-- `src/shared/ui/` contains the reusable quantity stepper and accessible native dialog.
+- `src/features/bundle-builder/index.ts` exports the feature to the app.
+- Inside the feature, `components/` holds its views, `hooks/` manages React state, and `api/` reads the local catalog and persists saved bundles.
+- `types.ts` defines the feature's domain types. Its `utils/` keeps configuration and pricing in separate modules.
+- `src/components/` holds the shared dialog and quantity stepper. `src/utils/` contains currency formatting.
 
 Each product and variant share a single quantity across both panels. The accordion counts distinct products. Saving explicitly writes the configuration to local storage, preserving compatibility with the first version. Checkout opens a confirmation dialog.
 

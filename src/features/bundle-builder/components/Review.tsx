@@ -1,7 +1,8 @@
+import { money } from '../../../utils/money';
 import { Truck } from 'lucide-react';
-import { totals } from '../model/bundle';
-import { financingExample, money, reviewOrder, steps } from '../model/catalog';
-import type { BundleController } from '../model/useBundle';
+import { monthlyPayment, totals } from '../utils/pricing';
+import { reviewOrder, steps } from '../api/catalog';
+import type { BundleController } from '../hooks/useBundle';
 import { ReviewLine } from './ReviewLine';
 
 interface Props extends Pick<BundleController, 'lines' | 'adjust' | 'save' | 'notice'> {
@@ -69,11 +70,7 @@ export function Review({ lines, adjust, save, notice, onCheckout }: Props) {
           {price > 0 && (
             <p className="inline-block rounded bg-accent px-2 py-0.5 text-xs text-white">
               as low as{' '}
-              {money(
-                Math.round(
-                  (price * financingExample.monthlyPayment) / financingExample.bundlePrice,
-                ),
-              )}
+              {money(monthlyPayment(price))}
               /mo
             </p>
           )}

@@ -1,18 +1,5 @@
-import { lineKey, options, products, steps } from './catalog';
-import type { Prices, Product, Variant } from './catalog';
-
-export interface Bundle {
-  open: string | null;
-  active: Record<string, string>;
-  quantities: Record<string, number>;
-}
-
-export interface Line {
-  product: Product;
-  variant: Variant;
-  key: string;
-  quantity: number;
-}
+import { lineKey, options, products, steps } from '../api/catalog';
+import type { Bundle, Line, Product } from '../types';
 
 function record(value: unknown): Record<string, unknown> {
   return value !== null && typeof value === 'object' ? { ...value } : {};
@@ -53,21 +40,13 @@ export function selection(quantities: Bundle['quantities']): Line[] {
     .filter((line) => line.quantity > 0);
 }
 
-export function linePrices({ product, quantity }: Line): Prices {
-  const pairs = product.pair ? Math.floor(quantity / 2) : 0;
-  const singles = quantity - pairs * 2;
-  return {
-    price: singles * product.price + pairs * (product.pair?.price ?? 0),
-    original: singles * product.original + pairs * (product.pair?.original ?? 0),
-  };
-}
 
-export function totals(lines: Line[]): Prices {
-  return lines.reduce(
-    (sum, line) => {
-      const item = linePrices(line);
-      return { price: sum.price + item.price, original: sum.original + item.original };
-    },
-    { price: 0, original: 0 },
-  );
+export function productSelection(bundle: Bundle, product: Product) {
+  const variants = options(product);
+  const active = variants.find(variant => variant.id === bundle.active[product.id]) ?? variants[0];
+  return {
+    active,
+    quantity: bundle.quantities[lineKey(product, active)],
+    selected: variants.some(variant => bundle.quantities[lineKey(product, variant)] > 0),
+  };
 }

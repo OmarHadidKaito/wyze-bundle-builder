@@ -1,7 +1,8 @@
 import { Webcam, ChevronDown, ChevronUp, Layers, Radio, Shield } from 'lucide-react';
-import { products, steps } from '../model/catalog';
-import type { Product } from '../model/catalog';
-import type { BundleController } from '../model/useBundle';
+import { productSelection } from '../utils/configuration';
+import { lineKey, products, steps } from '../api/catalog';
+import type { Product } from '../types';
+import type { BundleController } from '../hooks/useBundle';
 import { ProductCard } from './ProductCard';
 
 const icons = new Map([
@@ -68,12 +69,19 @@ export function Builder({ bundle, lines, toggle, choose, adjust, onDetails, revi
               <div className="flex flex-wrap justify-center gap-[15px]">
                 {products
                   .filter((p) => p.category === step.id)
-                  .map((product) => (
-                    <ProductCard
-                      key={product.id}
-                      {...{ product, bundle, choose, adjust, onDetails }}
-                    />
-                  ))}
+                  .map((product) => {
+                    const selection = productSelection(bundle, product);
+                    return (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        {...selection}
+                        onChoose={(id) => choose(product.id, id)}
+                        onAdjust={(delta) => adjust(lineKey(product, selection.active), delta)}
+                        onDetails={() => onDetails(product)}
+                      />
+                    );
+                  })}
               </div>
               <button className="outline-button mx-auto mt-[15px] block" onClick={advance}>
                 {next ? 'Next: ' + next.title : 'Review your system'}

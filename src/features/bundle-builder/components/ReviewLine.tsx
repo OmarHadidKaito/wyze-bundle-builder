@@ -1,7 +1,7 @@
-import { QuantityStepper } from '../../../shared/ui/QuantityStepper';
-import { linePrices } from '../model/bundle';
-import type { Line } from '../model/bundle';
-import { money } from '../model/catalog';
+import { money } from '../../../utils/money';
+import { QuantityStepper } from '../../../components/QuantityStepper';
+import { linePrices } from '../utils/pricing';
+import type { Line } from '../types';
 import { ProductImage } from './ProductImage';
 
 export function ReviewLine({

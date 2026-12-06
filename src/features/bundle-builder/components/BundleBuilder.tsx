@@ -1,11 +1,11 @@
+import { money } from '../../../utils/money';
 import { useState } from 'react';
-import { InfoDialog } from '../../shared/ui/InfoDialog';
-import type { DialogContent } from '../../shared/ui/InfoDialog';
-import { totals } from './model/bundle';
-import { money } from './model/catalog';
-import { useBundle } from './model/useBundle';
-import { Builder } from './ui/Builder';
-import { Review } from './ui/Review';
+import { InfoDialog } from '../../../components/InfoDialog';
+import type { DialogContent } from '../../../components/InfoDialog';
+import { totals } from '../utils/pricing';
+import { useBundle } from '../hooks/useBundle';
+import { Builder } from './Builder';
+import { Review } from './Review';
 
 export function BundleBuilder() {
   const { bundle, lines, toggle, choose, adjust, notice, save } = useBundle();

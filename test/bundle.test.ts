@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { configuration, selection, totals } from '../src/features/bundle-builder/model/bundle';
+import { configuration, selection } from '../src/features/bundle-builder/utils/configuration';
+import { totals } from '../src/features/bundle-builder/utils/pricing';
 
 test('switching a color keeps each variant in its own review line', () => {
   const bundle = configuration();

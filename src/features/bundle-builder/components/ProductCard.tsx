@@ -1,20 +1,21 @@
-import { QuantityStepper } from '../../../shared/ui/QuantityStepper';
-import { lineKey, money, options } from '../model/catalog';
-import type { Product } from '../model/catalog';
-import type { BundleController } from '../model/useBundle';
+import { money } from '../../../utils/money';
+import { QuantityStepper } from '../../../components/QuantityStepper';
+import type { Product, Variant } from '../types';
+import { discountPercent } from '../utils/pricing';
 import { ProductImage } from './ProductImage';
 
-interface Props extends Pick<BundleController, 'bundle' | 'adjust' | 'choose'> {
+interface Props {
   product: Product;
-  onDetails: (product: Product) => void;
+  active: Variant;
+  quantity: number;
+  selected: boolean;
+  onChoose: (id: string) => void;
+  onAdjust: (delta: number) => void;
+  onDetails: () => void;
 }
 
-export function ProductCard({ product, bundle, choose, adjust, onDetails }: Props) {
-  const variants = options(product);
-  const active = variants.find((v) => v.id === bundle.active[product.id]) ?? variants[0];
-  const selected = variants.some((v) => bundle.quantities[lineKey(product, v)] > 0);
-  const key = lineKey(product, active);
-  const discounted = product.original > product.price;
+export function ProductCard({ product, active, quantity, selected, onChoose, onAdjust, onDetails }: Props) {
+  const discount = discountPercent(product);
 
   return (
     <article
@@ -24,9 +25,9 @@ export function ProductCard({ product, bundle, choose, adjust, onDetails }: Prop
       }
     >
       <div className="relative grid h-full min-h-24 place-items-center">
-        {discounted && (
+        {discount > 0 && (
           <span className="absolute top-0 left-0 z-10 rounded-full bg-accent px-1.5 py-0.5 text-xs leading-4 text-white">
-            Save {Math.floor(100 * (1 - product.price / product.original))}%
+            Save {discount}%
           </span>
         )}
         <div className="aspect-square w-full">
@@ -37,7 +38,7 @@ export function ProductCard({ product, bundle, choose, adjust, onDetails }: Prop
         <h3 className="text-base leading-5 font-medium">{product.name}</h3>
         <p className="mt-1.5 text-[13px] leading-4 font-light tracking-wide">
           {product.description}{' '}
-          <button className="font-normal text-accent underline" onClick={() => onDetails(product)}>
+          <button className="font-normal text-accent underline" onClick={onDetails}>
             Learn More
           </button>
         </p>
@@ -47,11 +48,11 @@ export function ProductCard({ product, bundle, choose, adjust, onDetails }: Prop
             aria-label={product.name + ' color'}
             className="mt-2.5 flex flex-wrap gap-1"
           >
-            {variants.map((v) => (
+            {product.variants.map((v) => (
               <button
                 key={v.id}
                 aria-pressed={v.id === active.id}
-                onClick={() => choose(product.id, v.id)}
+                onClick={() => onChoose(v.id)}
                 className="flex items-center gap-1 border border-gray-200 px-1.5 py-1 text-[11px] leading-4 aria-pressed:border-teal-500/60 aria-pressed:bg-teal-50/50"
               >
                 <img src={v.image ?? undefined} alt="" className="size-4 object-contain" />
@@ -63,11 +64,11 @@ export function ProductCard({ product, bundle, choose, adjust, onDetails }: Prop
         <div className="mt-2 flex flex-wrap items-center justify-between gap-1">
           <QuantityStepper
             name={[product.name, active.label].filter(Boolean).join(' ')}
-            value={bundle.quantities[key]}
-            onChange={(delta) => adjust(key, delta)}
+            value={quantity}
+            onChange={onAdjust}
           />
           <div className="flex flex-col items-end leading-5 font-light">
-            {discounted && <del className="text-red-700">{money(product.original)}</del>}
+            {discount > 0 && <del className="text-red-700">{money(product.original)}</del>}
             <span>{money(product.price)}</span>
           </div>
         </div>
