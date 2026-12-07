@@ -31,10 +31,14 @@ The project follows a feature-first structure. The application entry point compo
 
 Each product and variant share a single quantity across both panels. The accordion counts distinct products. Saving explicitly writes the configuration to local storage, preserving compatibility with the first version. Checkout opens a confirmation dialog.
 
-## Design decisions
+## Notes on the build
 
-The two-column desktop frame was inspected at 100% zoom. At full width the builder measures 768px, the review measures 398px, and the gap measures 30px. Narrow viewports stack the panels and then the cards. Outfit is a locally bundled visual approximation of the reference typeface. Icons and the satisfaction seal are recreated.
+I used the two-column Figma frame for desktop. The builder is 768px wide, with a 30px gap before the 398px review panel. On smaller screens the review moves below the builder. The cards switch to one per row below 660px. The photos are from Wyze’s catalog. I used Outfit as a close match for the font and recreated the guarantee badge in CSS.
 
-Prices use integer USD cents. The reference shows Cam Pan v3 at $34.98 individually and $47.98 for two in the review. The catalog models that as a same-color pair price. Additional units use complete pairs plus singles. The seeded system totals $187.89 against $238.81 before discounts. Shipping is free and the total includes the first month of the plan. The financing label scales the reference example of $19.19/month proportionally as the bundle changes. This is illustrative financing.
+**How colors work.** If you add two white cameras and switch to black, the card shows the black camera’s quantity. The two white cameras stay in the review. The step header still counts that camera model once, even if you pick both colors.
 
-The review retains quantity controls for the plan to meet the interaction brief. Product photos are sourced from the public Wyze catalog.
+**One pricing assumption.** Figma shows a Cam Pan v3 at $34.98 on the card and two for $47.98 in the review. I treated that as a deal for two of the same color. A third camera costs the single price. With the starting selections, the total comes to $187.89, including the first month of Cam Unlimited. The monthly financing estimate uses the $19.19 example from the design.
+
+**Coming back later.** “Save my system for later” saves the quantities, selected colors, and open step in the browser. Saving an empty system works too. Checkout opens a confirmation dialog.
+
+**Keyboard navigation.** Next moves focus to the following step, then to the review after the last step. Each quantity button names the product it changes, and screen readers announce whether the save succeeded.
